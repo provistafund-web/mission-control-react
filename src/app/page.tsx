@@ -5,7 +5,9 @@ import AgentCard from '@/components/AgentCard';
 import MetricChart from '@/components/MetricChart';
 import { 
   Activity, Cpu, Database, Zap, Shield, 
-  Clock, TrendingUp, Users, Server 
+  Clock, TrendingUp, Users, Server, Globe,
+  Target, DollarSign, Briefcase, Code,
+  ExternalLink, FileText, CheckCircle, AlertCircle
 } from 'lucide-react';
 import { useState, useEffect } from 'react';
 
@@ -125,7 +127,15 @@ export default function Dashboard() {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.3 }}
             >
-              Real-time agent monitoring & control center
+              Surplus Funds Recovery + Digital Products Empire
+            </motion.p>
+            <motion.p 
+              className="text-slate-500 text-sm mt-1"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.4 }}
+            >
+              Last Updated: {currentTime.toISOString()}
             </motion.p>
           </div>
           
@@ -217,8 +227,177 @@ export default function Dashboard() {
         <MetricChart />
       </div>
 
+      {/* Coverage Metrics + Revenue + Agent Tracker Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        {/* Coverage Metrics */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4 }}
+          className="bg-slate-900/50 backdrop-blur-sm rounded-xl p-6 border border-slate-800"
+        >
+          <h2 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
+            <Globe className="w-5 h-5 text-cyan-400" />
+            Coverage Metrics
+          </h2>
+          <div className="space-y-3">
+            <div className="flex justify-between text-sm">
+              <span className="text-slate-400">Counties Covered</span>
+              <span className="text-emerald-400 font-bold">100</span>
+            </div>
+            <div className="flex justify-between text-sm">
+              <span className="text-slate-400">Products Ready</span>
+              <span className="text-emerald-400 font-bold">5</span>
+            </div>
+            <div className="flex justify-between text-sm">
+              <span className="text-slate-400">Lead Magnets</span>
+              <span className="text-emerald-400 font-bold">5</span>
+            </div>
+            <div className="flex justify-between text-sm">
+              <span className="text-slate-400">Tasks Today</span>
+              <span className="text-emerald-400 font-bold">49</span>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Revenue Tracking */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5 }}
+          className="bg-slate-900/50 backdrop-blur-sm rounded-xl p-6 border border-slate-800"
+        >
+          <h2 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
+            <DollarSign className="w-5 h-5 text-emerald-400" />
+            Revenue Tracking
+          </h2>
+          <div className="grid grid-cols-3 gap-3">
+            <div className="text-center p-3 bg-slate-800/50 rounded-lg">
+              <div className="text-2xl font-bold text-emerald-400">$0</div>
+              <div className="text-xs text-slate-500">Today</div>
+            </div>
+            <div className="text-center p-3 bg-slate-800/50 rounded-lg">
+              <div className="text-2xl font-bold text-emerald-400">$0</div>
+              <div className="text-xs text-slate-500">This Month</div>
+            </div>
+            <div className="text-center p-3 bg-slate-800/50 rounded-lg">
+              <div className="text-2xl font-bold text-emerald-400">$7,510</div>
+              <div className="text-xs text-slate-500">Target (M1)</div>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Agent Tracker */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.6 }}
+          className="bg-slate-900/50 backdrop-blur-sm rounded-xl p-6 border border-slate-800 cursor-pointer hover:border-slate-700 transition-colors"
+          onClick={() => window.location.href='#agents'}
+        >
+          <h2 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
+            <Users className="w-5 h-5 text-emerald-400" />
+            Agent Tracker →
+          </h2>
+          <div className="space-y-3">
+            <div className="flex justify-between text-sm">
+              <span className="text-slate-400">Active Agents</span>
+              <span className="text-emerald-400 font-bold">5/5</span>
+            </div>
+            <div className="flex justify-between text-sm">
+              <span className="text-slate-400">Tasks Completed</span>
+              <span className="text-emerald-400 font-bold">33</span>
+            </div>
+            <div className="flex justify-between text-sm">
+              <span className="text-slate-400">Success Rate</span>
+              <span className="text-emerald-400 font-bold">100%</span>
+            </div>
+            <div className="h-2 bg-slate-700 rounded-full overflow-hidden mt-2">
+              <div className="h-full bg-gradient-to-r from-emerald-500 to-cyan-500 w-full"></div>
+            </div>
+          </div>
+          <p className="mt-3 text-slate-500 text-sm">Click to manage agents →</p>
+        </motion.div>
+      </div>
+
+      {/* Website Pitching + Skills Installed Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        {/* Website Pitching */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.7 }}
+          className="bg-slate-900/50 backdrop-blur-sm rounded-xl p-6 border border-slate-800 cursor-pointer hover:border-slate-700 transition-colors"
+        >
+          <h2 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
+            <Target className="w-5 h-5 text-cyan-400" />
+            Website Pitching →
+          </h2>
+          <div className="space-y-3">
+            <div className="flex justify-between text-sm">
+              <span className="text-slate-400">Leads Discovered</span>
+              <span className="text-cyan-400 font-bold">0</span>
+            </div>
+            <div className="flex justify-between text-sm">
+              <span className="text-slate-400">Emails Sent</span>
+              <span className="text-cyan-400 font-bold">0</span>
+            </div>
+            <div className="flex justify-between text-sm">
+              <span className="text-slate-400">Meetings Booked</span>
+              <span className="text-cyan-400 font-bold">0</span>
+            </div>
+            <div className="flex justify-between text-sm">
+              <span className="text-slate-400">Deals Closed</span>
+              <span className="text-cyan-400 font-bold">$0</span>
+            </div>
+          </div>
+          <p className="mt-3 text-slate-500 text-sm">Find horrible websites → Pitch redesigns → $500-5,000 per site</p>
+        </motion.div>
+
+        {/* Skills Installed */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.8 }}
+          className="bg-slate-900/50 backdrop-blur-sm rounded-xl p-6 border border-slate-800"
+        >
+          <h2 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
+            <Code className="w-5 h-5 text-purple-400" />
+            Skills Installed
+          </h2>
+          <div className="space-y-2">
+            <div className="flex items-center gap-2 text-sm">
+              <CheckCircle className="w-4 h-4 text-emerald-400" />
+              <span className="text-slate-300">Data Scraping</span>
+              <span className="text-emerald-400 text-xs ml-auto">Active</span>
+            </div>
+            <div className="flex items-center gap-2 text-sm">
+              <CheckCircle className="w-4 h-4 text-emerald-400" />
+              <span className="text-slate-300">Agent Orchestration</span>
+              <span className="text-emerald-400 text-xs ml-auto">Active</span>
+            </div>
+            <div className="flex items-center gap-2 text-sm">
+              <CheckCircle className="w-4 h-4 text-emerald-400" />
+              <span className="text-slate-300">LLM Integration</span>
+              <span className="text-emerald-400 text-xs ml-auto">Active</span>
+            </div>
+            <div className="flex items-center gap-2 text-sm">
+              <CheckCircle className="w-4 h-4 text-emerald-400" />
+              <span className="text-slate-300">Voice Synthesis</span>
+              <span className="text-emerald-400 text-xs ml-auto">Active</span>
+            </div>
+            <div className="flex items-center gap-2 text-sm">
+              <CheckCircle className="w-4 h-4 text-emerald-400" />
+              <span className="text-slate-300">Document Processing</span>
+              <span className="text-emerald-400 text-xs ml-auto">Active</span>
+            </div>
+          </div>
+          <p className="mt-3 text-slate-500 text-sm">8 skills total installed and ready</p>
+        </motion.div>
+      </div>
+
       {/* Agent Grid */}
-      <div>
+      <div id="agents">
         <div className="flex justify-between items-center mb-6">
           <motion.h2 
             className="text-2xl font-semibold text-white"
@@ -256,16 +435,93 @@ export default function Dashboard() {
         </motion.div>
       </div>
 
+      {/* Quick Actions */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1 }}
+        className="mt-12 bg-slate-900/50 backdrop-blur-sm rounded-xl p-6 border border-slate-800"
+      >
+        <h2 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
+          <Zap className="w-5 h-5 text-yellow-400" />
+          Quick Actions
+        </h2>
+        <div className="flex flex-wrap gap-3">
+          <a 
+            href="http://localhost:5678" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-400 rounded-lg border border-slate-700 transition-all"
+          >
+            <Server className="w-4 h-4" />
+            Open n8n
+            <ExternalLink className="w-3 h-3" />
+          </a>
+          <a 
+            href="https://github.com/provistafund-web/mission-control-react" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-purple-500/20 text-slate-300 hover:text-purple-400 rounded-lg border border-slate-700 transition-all"
+          >
+            <FileText className="w-4 h-4" />
+            View GitHub
+            <ExternalLink className="w-3 h-3" />
+          </a>
+          <a 
+            href="file:///Users/usite360/Desktop/OpenClaw-Output" 
+            className="flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-cyan-500/20 text-slate-300 hover:text-cyan-400 rounded-lg border border-slate-700 transition-all"
+          >
+            <Briefcase className="w-4 h-4" />
+            Output Files
+          </a>
+          <a 
+            href="file:///Users/usite360/.openclaw/workspace/memory/daily" 
+            className="flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-amber-500/20 text-slate-300 hover:text-amber-400 rounded-lg border border-slate-700 transition-all"
+          >
+            <Clock className="w-4 h-4" />
+            Daily Logs
+          </a>
+        </div>
+      </motion.div>
+
+      {/* Alert Banner */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1.1 }}
+        className="mt-8 bg-amber-500/10 border-l-4 border-amber-500 rounded-r-lg p-4"
+      >
+        <div className="flex items-start gap-3">
+          <AlertCircle className="w-5 h-5 text-amber-500 mt-0.5" />
+          <div>
+            <h3 className="text-amber-400 font-semibold">Next Priority</h3>
+            <p className="text-slate-300 mt-1">
+              Configure API credentials in n8n and activate workflows to start automated lead generation.
+            </p>
+          </div>
+        </div>
+      </motion.div>
+
       {/* Footer */}
       <motion.footer
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 0.8 }}
+        transition={{ delay: 1.2 }}
         className="mt-12 pt-8 border-t border-slate-800 text-center text-slate-500 text-sm"
       >
         <p>Mission Control v2.0 • React + Framer Motion + Recharts</p>
         <p className="mt-1">Auto-updates every 5 minutes • Real-time agent monitoring</p>
+        <p className="mt-2 text-xs">
+          <a href="https://mission-control-react.vercel.app" className="text-cyan-400 hover:underline">
+            Production: https://mission-control-react.vercel.app
+          </a>
+        </p>
       </motion.footer>
+
+      {/* Auto-refresh indicator */}
+      <div className="fixed bottom-4 right-4 text-xs text-slate-600">
+        Auto-refresh: <span className="text-cyan-400">5 min</span>
+      </div>
     </div>
   );
 }
